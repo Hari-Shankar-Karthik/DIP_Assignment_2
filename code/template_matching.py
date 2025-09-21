@@ -8,8 +8,7 @@ def template_match(image: np.ndarray, template: np.ndarray):
         raise Exception(
             f"ERROR: image is {image.ndim}-dimensional, template is {template.ndim} dimensional"
         )
-
-    if image.ndim == 1:
+    if image.ndim == 2:
         patchwise_ncc = match_template(image, template)
     elif image.ndim == 3:
         patchwise_ncc = np.dstack(
