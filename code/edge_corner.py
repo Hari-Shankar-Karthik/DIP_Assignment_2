@@ -68,7 +68,7 @@ class EdgeCornerDetector:
 
         return dets, traces
 
-    def __get_harris_stephens_cornerness_score(self, k: float) -> np.ndarray:
+    def get_harris_stephens_cornerness_score(self, k: float) -> np.ndarray:
         """Calculate corner-ness score in the image using Harris-Stephens algorithm"""
 
         if self.dets is None or self.traces is None:
@@ -81,7 +81,7 @@ class EdgeCornerDetector:
     def harris_stephens_edge_detector(self, k: float, edge_thresh: float) -> np.ndarray:
         """Returns an edge map of the image using Harris-Stephens Corner-ness measure."""
 
-        cornerness_score = self.__get_harris_stephens_cornerness_score(k)
+        cornerness_score = self.get_harris_stephens_cornerness_score(k)
         edge_mask = cornerness_score <= edge_thresh
 
         return edge_mask
@@ -91,7 +91,7 @@ class EdgeCornerDetector:
     ) -> np.ndarray:
         """Returns a corner map of the image using Harris-Stephens Corner-ness measure."""
 
-        cornerness_score = self.__get_harris_stephens_cornerness_score(k)
+        cornerness_score = self.get_harris_stephens_cornerness_score(k)
         corner_mask = cornerness_score >= corner_thresh
 
         return corner_mask
